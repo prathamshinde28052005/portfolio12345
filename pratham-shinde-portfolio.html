@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pratham Vishwas Shinde | AI/ML & Full-Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #05080f;
+    --surface: #0c1220;
+    --surface2: #111827;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(255,255,255,0.07);
+    --glow: 0 0 40px rgba(0,229,255,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(5,8,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 70% 40%, rgba(124,58,237,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 20% 70%, rgba(0,229,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(245,158,11,0.08) 0%, transparent 60%);
+  }
+  .grid-overlay {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 750px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 999px; padding: .35rem 1rem;
+    font-size: .75rem; font-family: 'JetBrains Mono', monospace;
+    color: var(--accent); letter-spacing: .08em;
+    margin-bottom: 1.8rem;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: .5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -0.03em;
+    animation: fadeUp .7s .1s ease both;
+  }
+  h1 span {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-tagline {
+    font-size: 1.15rem; font-weight: 300; color: var(--muted);
+    margin: 1.5rem 0 2.5rem; line-height: 1.7;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-tagline strong { color: var(--text); font-weight: 500; }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .75rem 1.8rem; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 500;
+    text-decoration: none; transition: all .2s; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #000;
+    box-shadow: 0 0 30px rgba(0,229,255,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,229,255,0.5); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 3.5rem;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: .78rem; color: var(--muted); margin-top: .3rem; text-transform: uppercase; letter-spacing: .06em; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 3rem; color: var(--text);
+  }
+  .section-title span { color: var(--accent); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center;
+  }
+  .about-avatar {
+    width: 280px; height: 280px; border-radius: 24px;
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 5rem; font-weight: 800;
+    color: white; position: relative;
+    box-shadow: 0 30px 80px rgba(124,58,237,0.3);
+  }
+  .about-avatar::after {
+    content: '';
+    position: absolute; inset: -2px; border-radius: 26px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    z-index: -1;
+  }
+  .about-text p { font-size: 1rem; line-height: 1.8; color: var(--muted); margin-bottom: 1rem; }
+  .about-text p strong { color: var(--text); }
+  .info-chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+  .chip {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 8px; padding: .4rem .9rem;
+    font-size: .8rem; color: var(--text);
+  }
+  .chip-icon { font-size: .9rem; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.8rem;
+    transition: all .3s; position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.04) 0%, transparent 60%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .skill-card:hover { border-color: rgba(0,229,255,0.3); transform: translateY(-4px); box-shadow: var(--glow); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .skill-card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .skill-tag {
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 6px; padding: .25rem .65rem;
+    font-size: .75rem; font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--surface); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 16px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+  .timeline-item {
+    display: grid; grid-template-columns: 40px 1fr;
+    gap: 2rem; margin-bottom: 3rem;
+  }
+  .timeline-dot {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--surface2); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; z-index: 1; margin-top: .2rem;
+    box-shadow: 0 0 15px rgba(0,229,255,0.3);
+  }
+  .timeline-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.8rem;
+    transition: border-color .3s;
+  }
+  .timeline-card:hover { border-color: rgba(0,229,255,0.25); }
+  .exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .exp-role { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: .3rem; }
+  .exp-company { color: var(--accent); font-size: .88rem; font-weight: 500; }
+  .exp-badge {
+    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3);
+    color: var(--accent3); border-radius: 999px; padding: .25rem .8rem;
+    font-size: .72rem; font-family: 'JetBrains Mono', monospace; white-space: nowrap;
+  }
+  .exp-desc { color: var(--muted); font-size: .9rem; line-height: 1.7; margin-top: .8rem; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem; position: relative; overflow: hidden;
+    transition: all .3s;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(124,58,237,0.4); box-shadow: 0 20px 60px rgba(124,58,237,0.15); }
+  .project-num {
+    font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800;
+    color: rgba(255,255,255,0.04); position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .project-icon { font-size: 2.2rem; margin-bottom: 1.2rem; }
+  .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: .75rem; }
+  .project-desc { color: var(--muted); font-size: .88rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tech-pill {
+    background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 6px; padding: .2rem .6rem;
+    font-size: .72rem; font-family: 'JetBrains Mono', monospace;
+    color: #a78bfa;
+  }
+  .project-metric {
+    display: flex; gap: 1.5rem; margin-top: 1.2rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .metric { text-align: center; }
+  .metric-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--accent); }
+  .metric-lbl { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+  /* ── CERTIFICATIONS ── */
+  #certs { background: var(--surface); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .cert-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem 1.4rem;
+    display: flex; align-items: flex-start; gap: .9rem;
+    transition: all .25s;
+  }
+  .cert-card:hover { border-color: rgba(0,229,255,0.25); transform: translateY(-2px); }
+  .cert-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .cert-name { font-size: .82rem; font-weight: 500; color: var(--text); line-height: 1.4; }
+  .cert-issuer { font-size: .72rem; color: var(--muted); margin-top: .25rem; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg); }
+  .edu-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem;
+    display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center;
+    max-width: 700px;
+    transition: border-color .3s;
+  }
+  .edu-card:hover { border-color: rgba(0,229,255,0.3); }
+  .edu-logo {
+    width: 70px; height: 70px; border-radius: 16px;
+    background: linear-gradient(135deg, #1e3a5f, #0e2340);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: .4rem; }
+  .edu-school { color: var(--accent); font-size: .9rem; margin-bottom: .4rem; }
+  .edu-detail { color: var(--muted); font-size: .82rem; }
+  .edu-badge {
+    display: inline-block; margin-top: .8rem;
+    background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3);
+    color: var(--accent3); border-radius: 999px; padding: .25rem .8rem;
+    font-size: .72rem; font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(124,58,237,0.1) 100%);
+    text-align: center;
+  }
+  .contact-grid { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: .75rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.8rem;
+    text-decoration: none; color: var(--text); font-size: .9rem;
+    transition: all .25s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); box-shadow: var(--glow); }
+  .contact-link-icon { font-size: 1.3rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: .78rem; color: var(--muted);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media(max-width:768px){
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-avatar { width: 180px; height: 180px; font-size: 3.5rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PVS.</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Open to Opportunities</div>
+    <h1>Pratham<br/><span>Vishwas Shinde</span></h1>
+    <p class="hero-tagline">
+      <strong>AI/ML Engineer · Full-Stack Developer · Cloud & Cybersecurity Enthusiast</strong><br/>
+      Building intelligent systems at the intersection of deep learning, scalable web architecture, and cloud technologies. IEEE Member · Technical Head · Hackathon Finalist.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">📬 Get In Touch</a>
+      <a href="#projects" class="btn btn-outline">🚀 View Projects</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">3.7K+</div>
+        <div class="stat-label">LinkedIn Followers</div>
+      </div>
+      <div>
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Internships</div>
+      </div>
+      <div>
+        <div class="stat-num">96%</div>
+        <div class="stat-label">Model Accuracy</div>
+      </div>
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div style="display:flex;justify-content:center;">
+      <div class="about-avatar">PS</div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">// about me</div>
+      <div class="section-title" style="margin-bottom:1.5rem;">Who I <span>Am</span></div>
+      <p>I'm a passionate <strong>Computer Engineering student at Mumbai University (ARMIET College)</strong>, driven by innovation and a deep love for solving real-world problems with technology.</p>
+      <p>From building AI models that detect hate speech with <strong>94.9% accuracy</strong> to deploying cloud-based full-stack applications, I thrive at the cutting edge of <strong>AI/ML, Full-Stack Development, and Cloud Computing</strong>.</p>
+      <p>As a <strong>Technical Head and IEEE Member</strong>, I value leadership, critical thinking, and continuous learning. I was the <strong>college topper in 2nd year</strong> and <strong>MDB 2026 First Topper</strong>.</p>
+      <p>I've participated in <strong>Smart India Hackathon 2024</strong> and led the development of a full e-commerce web application from the ground up.</p>
+      <div class="info-chips">
+        <span class="chip"><span class="chip-icon">📍</span> Mumbai, Maharashtra, India</span>
+        <span class="chip"><span class="chip-icon">🎓</span> ARMIET College, Mumbai University</span>
+        <span class="chip"><span class="chip-icon">⚡</span> IEEE Member</span>
+        <span class="chip"><span class="chip-icon">🏆</span> College Topper — 2nd Year</span>
+        <span class="chip"><span class="chip-icon">🤖</span> AI & Prompt Engineering</span>
+        <span class="chip"><span class="chip-icon">☁️</span> Cloud Technologies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">// technical skills</div>
+  <div class="section-title reveal">What I <span>Build With</span></div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title">AI / Machine Learning</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">PyTorch</span><span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Pandas</span><span class="skill-tag">Deep Learning</span>
+        <span class="skill-tag">Prompt Engineering</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🌐</div>
+      <div class="skill-card-title">Full-Stack Development</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span><span class="skill-tag">Spring Boot</span>
+        <span class="skill-tag">HTML/CSS</span><span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">C</span><span class="skill-tag">C++</span>
+        <span class="skill-tag">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">☁️</div>
+      <div class="skill-card-title">Cloud & DevOps</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">Cloud Computing</span><span class="skill-tag">Microservices</span>
+        <span class="skill-tag">Monolithic Arch.</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🔐</div>
+      <div class="skill-card-title">Cybersecurity</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Ethical Hacking</span><span class="skill-tag">Malware Analysis</span>
+        <span class="skill-tag">Network Scanning</span><span class="skill-tag">Footprinting</span>
+        <span class="skill-tag">Enumeration</span><span class="skill-tag">Data Privacy</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📊</div>
+      <div class="skill-card-title">Data Science & Analytics</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Statistics</span><span class="skill-tag">Probability</span>
+        <span class="skill-tag">Data Visualization</span><span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">MongoDB</span><span class="skill-tag">MATLAB</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🛠️</div>
+      <div class="skill-card-title">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Gradio</span><span class="skill-tag">Tkinter</span>
+        <span class="skill-tag">Automation Anywhere</span>
+        <span class="skill-tag">IBM SkillsBuild</span><span class="skill-tag">LinkedIn Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">// work experience</div>
+  <div class="section-title reveal">My <span>Journey</span></div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">☁️</div>
+      <div class="timeline-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Cloud Computing Intern</div>
+            <div class="exp-company">Techiolaza Innovations</div>
+          </div>
+          <div class="exp-badge">🟢 Current</div>
+        </div>
+        <div class="exp-desc">Currently working on cloud infrastructure and computing concepts, applying hands-on skills in cloud deployment and management at Techiolaza Innovations.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">☕</div>
+      <div class="timeline-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Java Fullstack Developer Intern</div>
+            <div class="exp-company">QSpiders Campus Connect</div>
+          </div>
+          <div class="exp-badge">🟢 Current</div>
+        </div>
+        <div class="exp-desc">Selected for Java Full-Stack Developer Internship. Building robust, scalable web applications using Java and modern full-stack technologies. Also holds offer letter from QeLora Technologies as Java Fullstack Intern.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">🤖</div>
+      <div class="timeline-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">AI/ML Intern</div>
+            <div class="exp-company">Techiolaza Innovations</div>
+          </div>
+          <div class="exp-badge">Completed</div>
+        </div>
+        <div class="exp-desc">Developed and deployed AI/ML models, worked with TensorFlow and PyTorch on real-world projects. Received official Experience Letter and Certificate of Internship. Built projects including Privacy Guard AI and image retrieval systems.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">🐍</div>
+      <div class="timeline-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Python Developer Intern</div>
+            <div class="exp-company">CoreSpring Technologies</div>
+          </div>
+          <div class="exp-badge">1 Month</div>
+        </div>
+        <div class="exp-desc">One-month internship as Python Developer. Worked on applications, database integration, and data science tasks. Received Training Completion Certificate.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">📊</div>
+      <div class="timeline-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Data Science & Analytics Intern</div>
+            <div class="exp-company">Imarticus Learning</div>
+          </div>
+          <div class="exp-badge">Grade: A+</div>
+        </div>
+        <div class="exp-desc">Completed Data Science and Analytics internship with an outstanding A+ grade. Gained expertise in statistical analysis, data processing, and machine learning applications.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">🔐</div>
+      <div class="timeline-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Cybersecurity Intern</div>
+            <div class="exp-company">IBM SkillsBuild</div>
+          </div>
+          <div class="exp-badge">Grade: A</div>
+        </div>
+        <div class="exp-desc">Completed IBM SkillsBuild Cybersecurity internship with Grade A. Covered cybersecurity fundamentals, data privacy, and security frameworks. Also earned IBM SkillsBuild certificate for Cybersecurity and Data.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label reveal">// featured projects</div>
+  <div class="section-title reveal">Things I've <span>Built</span></div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-icon">🛡️</div>
+      <div class="project-title">Privacy Guard AI — Content Safety System</div>
+      <div class="project-desc">Integrated content safety system that detects both hate speech and spam in real-time. Privacy-first architecture with a user-friendly Gradio web interface.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Python</span><span class="tech-pill">TensorFlow</span>
+        <span class="tech-pill">NLP</span><span class="tech-pill">Gradio</span>
+        <span class="tech-pill">Deep Learning</span>
+      </div>
+      <div class="project-metric">
+        <div class="metric"><div class="metric-val">94.9%</div><div class="metric-lbl">Hate Speech Accuracy</div></div>
+        <div class="metric"><div class="metric-val">96%</div><div class="metric-lbl">Spam Detection Accuracy</div></div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-icon">🔍</div>
+      <div class="project-title">AI-Powered Product Image Retrieval System</div>
+      <div class="project-desc">Deep learning based system for intelligent product image retrieval using similarity matching algorithms, feature extraction, and a responsive frontend interface.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Deep Learning</span><span class="tech-pill">Python</span>
+        <span class="tech-pill">Similarity Matching</span><span class="tech-pill">Web Framework</span>
+        <span class="tech-pill">Frontend</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-icon">☀️</div>
+      <div class="project-title">Solar Power Prediction Model</div>
+      <div class="project-desc">Deployed machine learning model for solar power output prediction. End-to-end ML pipeline from data preprocessing to live deployment.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Machine Learning</span><span class="tech-pill">Python</span>
+        <span class="tech-pill">Data Science</span><span class="tech-pill">Deployment</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <div class="project-icon">🏥</div>
+      <div class="project-title">Smart Hospital Assistance Web App</div>
+      <div class="project-desc">Full-stack hospital assistance web application with live demo available. Streamlines hospital workflows and patient management with an intuitive interface.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Full-Stack</span><span class="tech-pill">Java</span>
+        <span class="tech-pill">Web Dev</span><span class="tech-pill">Live Demo</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">05</div>
+      <div class="project-icon">📈</div>
+      <div class="project-title">Academic Progress Visualizer</div>
+      <div class="project-desc">Python-based desktop application built with Tkinter and Matplotlib for visualizing academic performance trends and generating insightful progress reports.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Python</span><span class="tech-pill">Tkinter</span>
+        <span class="tech-pill">Matplotlib</span><span class="tech-pill">Data Visualization</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">06</div>
+      <div class="project-icon">🛒</div>
+      <div class="project-title">E-Commerce Platform</div>
+      <div class="project-desc">Led full web application development for an end-to-end e-commerce platform. Designed architecture, implemented features, and managed team delivery for production-grade deployment.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Full-Stack</span><span class="tech-pill">Web Dev</span>
+        <span class="tech-pill">Team Lead</span><span class="tech-pill">Architecture</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">07</div>
+      <div class="project-icon">🌫️</div>
+      <div class="project-title">Air Quality Index Finder App</div>
+      <div class="project-desc">Application for real-time air quality data lookup and AQI calculation, with intuitive display for environmental monitoring and health guidance.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Python</span><span class="tech-pill">API Integration</span>
+        <span class="tech-pill">Data Processing</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">08</div>
+      <div class="project-icon">🧾</div>
+      <div class="project-title">Bill Generator Application</div>
+      <div class="project-desc">Automated bill generation application with clean UI, dynamic calculations, and formatted output for business and retail use cases.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Python</span><span class="tech-pill">Automation</span>
+        <span class="tech-pill">UI Design</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label reveal">// certifications & achievements</div>
+  <div class="section-title reveal">Certified <span>& Recognized</span></div>
+  <div class="certs-grid">
+    <div class="cert-card reveal"><div class="cert-icon">🤖</div><div><div class="cert-name">AI/ML Internship Certificate</div><div class="cert-issuer">Techiolaza Innovations</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🔐</div><div><div class="cert-name">Cybersecurity & Data</div><div class="cert-issuer">IBM SkillsBuild</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🔏</div><div><div class="cert-name">Data Privacy Fundamentals</div><div class="cert-issuer">IBM SkillsBuild</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🛡️</div><div><div class="cert-name">Cybersecurity Fundamentals</div><div class="cert-issuer">IBM SkillsBuild</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🗡️</div><div><div class="cert-name">Ethical Hacking — Vulnerability Analysis</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🕵️</div><div><div class="cert-name">Ethical Hacking — Malware Analysis</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🌐</div><div><div class="cert-name">Ethical Hacking — Network Scanning</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🔎</div><div><div class="cert-name">Footprinting & Reconnaissance</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📡</div><div><div class="cert-name">Enumeration — Ethical Hacking</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🏫</div><div><div class="cert-name">System Hacking</div><div class="cert-issuer">Indian Learning of Ethical Hacking</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🗄️</div><div><div class="cert-name">Building Generative AI Apps with MongoDB</div><div class="cert-issuer">MongoDB</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📦</div><div><div class="cert-name">MongoDB Basics for Students</div><div class="cert-issuer">MongoDB</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🧠</div><div><div class="cert-name">Deep Learning On-Ramp</div><div class="cert-issuer">MathWorks (MATLAB)</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📐</div><div><div class="cert-name">Machine Learning On-Ramp</div><div class="cert-issuer">MathWorks (MATLAB)</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📊</div><div><div class="cert-name">Statistics Foundations: Probability</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📈</div><div><div class="cert-name">Statistics Foundation 1 — The Basics</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🐍</div><div><div class="cert-name">Python for Data Science & ML</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🤖</div><div><div class="cert-name">Full-Stack Deep Learning with Python</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">⚙️</div><div><div class="cert-name">AI Engineering Essentials</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🧬</div><div><div class="cert-name">Machine Learning with Python Foundation</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">💬</div><div><div class="cert-name">Generative AI: Intro to LLMs</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🤖</div><div><div class="cert-name">Building Your Own GPTs</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🤖</div><div><div class="cert-name">Freedom with AI Masterclass</div><div class="cert-issuer">Freedom with AI</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🏆</div><div><div class="cert-name">Future with AI & Green Expertise (50 hrs)</div><div class="cert-issuer">QSpiders & T&P Cell</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🤖</div><div><div class="cert-name">Automation Anywhere Certification</div><div class="cert-issuer">Automation Anywhere</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🏗️</div><div><div class="cert-name">Monolithic & Microservices Architecture</div><div class="cert-issuer">Masterclass</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">☕</div><div><div class="cert-name">Java Developer Internship Certificate</div><div class="cert-issuer">QSpiders Campus Connect</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">💼</div><div><div class="cert-name">Intro to Careers in Software Development</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🐍</div><div><div class="cert-name">Python Developer Training Completion</div><div class="cert-issuer">CoreSpring Technologies</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📚</div><div><div class="cert-name">Python, DB, Data Science Training</div><div class="cert-issuer">Kamal Classes</div></div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label reveal">// education</div>
+  <div class="section-title reveal">Academic <span>Background</span></div>
+  <div class="edu-card reveal">
+    <div class="edu-logo">🎓</div>
+    <div>
+      <div class="edu-degree">Bachelor of Engineering — Computer Engineering</div>
+      <div class="edu-school">ARMIET College · Mumbai University</div>
+      <div class="edu-detail">📍 Mumbai, Maharashtra, India</div>
+      <div style="margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.5rem;">
+        <span class="edu-badge">🏆 2nd Year College Topper</span>
+        <span class="edu-badge">🥇 MDB 2026 First Topper</span>
+        <span class="edu-badge">⚡ IEEE Member</span>
+        <span class="edu-badge">👨‍💼 Technical Head</span>
+        <span class="edu-badge">💡 SIH 2024 Participant</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="text-align:center;">// get in touch</div>
+  <div class="section-title reveal" style="text-align:center;">Let's <span>Connect</span></div>
+  <p class="reveal" style="text-align:center;color:var(--muted);max-width:500px;margin:0 auto 2rem;line-height:1.7;">
+    I'm actively looking for opportunities in AI/ML, Full-Stack Development, and Cloud Computing. Let's build something amazing together!
+  </p>
+  <div class="contact-grid reveal">
+    <a href="tel:+919987502463" class="contact-link">
+      <span class="contact-link-icon">📞</span>
+      <span>+91 9987502463</span>
+    </a>
+    <a href="mailto:pratham.shinde.28052005@gmail.com" class="contact-link">
+      <span class="contact-link-icon">✉️</span>
+      <span>pratham.shinde.28052005@gmail.com</span>
+    </a>
+    <a href="https://www.linkedin.com/in/pratham-shinde-382a83299" target="_blank" class="contact-link">
+      <span class="contact-link-icon">💼</span>
+      <span>LinkedIn Profile</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with ❤️ · Pratham Vishwas Shinde · Computer Engineering · Mumbai University · © 2025</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
